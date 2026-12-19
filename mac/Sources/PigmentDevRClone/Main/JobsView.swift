@@ -250,7 +250,7 @@ struct JobDetailView: View {
         GlassCard(tint: Brand.orange) {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    SectionLabel("Transferring", color: Brand.orange)
+                    SectionLabel(p.isCheckingTopLevel ? "Checking" : "Transferring", color: Brand.orange)
                     Spacer()
                     Text(Fmt.percent(p.percent)).font(PDFont.display(20, .heavy)).foregroundStyle(Theme.text)
                 }

@@ -402,6 +402,9 @@ public struct SyncProgress: Codable, Equatable, Sendable {
         guard steps > 1, step > 0 else { return nil }
         return step == steps ? L("Last part · files at the top level") : L("Folder %d of %d · %@", step, steps - 1, phase)
     }
+    /// The last part of a folder-by-folder run with no file moving: the counts
+    /// shown so far belong to the folders already done.
+    public var isCheckingTopLevel: Bool { steps > 1 && step == steps && transferring.isEmpty }
     /// Nothing counted yet: rclone is still listing both sides.
     public var isComparing: Bool { totalBytes == 0 && files == 0 && checks == 0 }
     public init(bytes: Int64 = 0, totalBytes: Int64 = 0, files: Int64 = 0, totalFiles: Int64 = 0, speed: Double = 0, eta: Double? = nil,

@@ -366,6 +366,10 @@ func (r *Rclone) oneWay(ctx context.Context, spec RunSpec, ph *runPhase) RunResu
 			}
 		}
 		ci.BackupDir = archive
+		// No recursive listing here: it fetches the whole cloud tree and only
+		// then drops the folders excluded above, which takes hours on a large
+		// job. Folder by folder, the excluded ones are never opened.
+		ci.UseListR = false
 		last, _ = syncPart(filter.ReplaceConfig(ctx, rootFi), spec, fsrc, fdst, mirror, 0, seen)
 	}
 	ph.set("", 0, 0)

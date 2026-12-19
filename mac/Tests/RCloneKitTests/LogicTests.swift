@@ -292,6 +292,17 @@ final class FilterEvaluatorTests: XCTestCase {
         XCTAssertTrue(FilterEvaluator.matches("._*", path: "x/._thing"))
     }
 
+    func testCheckingTopLevelOnlyInIdleLastPart() {
+        var p = SyncProgress(bytes: 10, totalBytes: 10, files: 1, totalFiles: 1)
+        XCTAssertFalse(p.isCheckingTopLevel, "single-part run")
+        p.steps = 3; p.step = 2
+        XCTAssertFalse(p.isCheckingTopLevel, "still in a folder")
+        p.step = 3
+        XCTAssertTrue(p.isCheckingTopLevel)
+        p.transferring = [Transfer(name: "a", size: 1, bytes: 0, percent: 0, speed: 0)]
+        XCTAssertFalse(p.isCheckingTopLevel, "a top-level file is uploading")
+    }
+
     func testGitignoreImport() {
         let rules = FilterEvaluator.rules(fromGitignore: "# comment\nnode_modules/\n*.log\n!important.log\n\n")
         XCTAssertEqual(rules, [FilterRule(kind: .exclude, pattern: "node_modules/**"), FilterRule(kind: .exclude, pattern: "*.log"), FilterRule(kind: .include, pattern: "important.log")])

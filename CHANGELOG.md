@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.15] - 2026-12-19
+
+### Fixed
+
+- Large jobs no longer sit at 99% for hours on "Last part · files at the top level". On Google Drive, S3, B2 and other clouds that can list a whole folder tree at once, the last part listed every file in the cloud folder again, including all the folders that had just been synced. It now opens only the top level and folders that no longer exist on this Mac.
+- While the last part is checking, the job shows "Checking the cloud's top level" instead of the finished uploads' file count and speed.
+
 ## [1.0.0-beta.14] - 2026-11-16
 
 ### Fixed

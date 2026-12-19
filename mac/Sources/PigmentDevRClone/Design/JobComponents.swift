@@ -15,6 +15,9 @@ struct JobProgressBlock: View {
             if progress.isComparing {
                 Text("Comparing this Mac with the cloud… large folders take a while before files start moving.")
                     .font(PDFont.text(compact ? 10.5 : 11.5)).foregroundStyle(Theme.textSecondary).lineLimit(compact ? 1 : 2)
+            } else if progress.isCheckingTopLevel {
+                Text("Checking the cloud's top level for changes and deleted folders…")
+                    .font(PDFont.text(compact ? 10.5 : 11.5)).foregroundStyle(Theme.textSecondary).lineLimit(compact ? 1 : 2)
             } else {
             HStack(spacing: 6) {
                 Text(Fmt.bytesOfTotal(progress)).layoutPriority(1)
