@@ -1,28 +1,28 @@
 class Pdrclone < Formula
   desc "Sync daemon and CLI for PigmentDev rClone, powered by rclone"
   homepage "https://pigment.dev/products/rclone/"
-  version "1.0.0-beta.14"
+  version "1.0.0-beta.15"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/pigment-dev/rclone/releases/download/v#{version}/pdrclone_#{version}_darwin_arm64.tar.gz"
-      sha256 "8e821fa6e19dcd54b09d37177ee7f043d6a5e1855b551f88752b27600e5b6ff4"
+      sha256 "31e35cf8681d57b30659d533b49c15d151ebd19d196377a531a83754ee9870e3"
     end
     on_intel do
       url "https://github.com/pigment-dev/rclone/releases/download/v#{version}/pdrclone_#{version}_darwin_amd64.tar.gz"
-      sha256 "52ed2441769ce865e4e233c963ac6d9ffee1f0826da0d6055b3e2d21d8d7eaaf"
+      sha256 "3feb32a526d434c791799876420b60dfde8bf167ab6a59f9090f77fdeb563dae"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/pigment-dev/rclone/releases/download/v#{version}/pdrclone_#{version}_linux_arm64.tar.gz"
-      sha256 "91656d00b09ffdfdb62086159fd9cc226fff7a38fbdcf0ebc566de826c2f059e"
+      sha256 "af6d0595783a4edb6cf391698d32d7b1529f6d3842c16eacd965056b79cf70a0"
     end
     on_intel do
       url "https://github.com/pigment-dev/rclone/releases/download/v#{version}/pdrclone_#{version}_linux_amd64.tar.gz"
-      sha256 "112f79fcc3aa495a51f75a579995839e60e23c0e21486b42afea9e3d2d3874a5"
+      sha256 "2d7e775d75c1fc92246791fd76dd3d22434a397c0a3005b6d9edd5ce6958cad0"
     end
   end
 

@@ -1,6 +1,6 @@
 cask "rclone" do
-  version "1.0.0-beta.14"
-  sha256 "584c3fa0d24599d1f3b5f3f81255db5de4c2c83eaee8fbfe716eb44d04421b03"
+  version "1.0.0-beta.15"
+  sha256 "ba57a8cb3b702a779e27adde27abd6ef92a7b5e205c8d84d0a0f16a6ebd41d93"
 
   url "https://github.com/pigment-dev/rclone/releases/download/v#{version}/PigmentDev-rClone.dmg"
   name "PigmentDev rClone"
